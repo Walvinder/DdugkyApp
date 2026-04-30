@@ -1,4 +1,4 @@
-package com.ddugky.fieldVarification;
+package com.ddugky.fieldVerification;
 
 import java.util.ArrayList;
 import java.util.HashMap;

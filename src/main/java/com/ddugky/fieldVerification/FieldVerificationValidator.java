@@ -1,4 +1,4 @@
-package com.ddugky.fieldVarification;
+package com.ddugky.fieldVerification;
 
 import org.springframework.stereotype.Component;
 import org.springframework.validation.Errors;

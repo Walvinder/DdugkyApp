@@ -1,4 +1,4 @@
-package com.ddugky.fieldVarification;
+package com.ddugky.fieldVerification;
 
 import java.io.File;
 import java.time.LocalDateTime;
@@ -111,7 +111,7 @@ public class FieldVerificationServiceImpl implements FieldVerificationService{
 					response.setResponseDesc(HttpStatus.OK.name());
 				} else {
 					response.setResponseCode(MyConstants.dataCodeErr);
-					response.setResponseDesc(MyConstants.dataNameErr);
+					response.setResponseDesc(MyConstants.dataNameErr + " For Captive Pia List");
 				}
 			}
 			else {
@@ -150,7 +150,7 @@ public class FieldVerificationServiceImpl implements FieldVerificationService{
 
 			if (orgDataList == null || orgDataList.isEmpty()) {
 				response.setResponseCode(MyConstants.dataCodeErr);
-				response.setResponseDesc(MyConstants.dataNameErr);
+				response.setResponseDesc(MyConstants.dataNameErr + " For Captive Organization Details" );
 				return response;
 			}
 
@@ -276,7 +276,7 @@ public class FieldVerificationServiceImpl implements FieldVerificationService{
 
 			if (finList == null || finList.isEmpty()) {
 				response.setResponseCode(MyConstants.dataCodeErr);
-				response.setResponseDesc(MyConstants.dataNameErr);
+				response.setResponseDesc(MyConstants.dataNameErr + " For Captive Financial Details ");
 				return response;
 			}
 
@@ -373,6 +373,13 @@ public class FieldVerificationServiceImpl implements FieldVerificationService{
 			// 1️⃣ Fetch Training Criteria
 			// -------------------------------
 			List<Object[]> criteriaList = captiveEmpanelmentRepository.fetchTrainingCriteria(orgId);
+			
+			if (criteriaList == null || criteriaList.isEmpty()) {
+				response.setResponseCode(MyConstants.dataCodeErr);
+				response.setResponseDesc(MyConstants.dataNameErr + " For Training Criteria");
+				return response;
+			}
+			
 			List<Map<String, Object>> trainingCriteriaList = new ArrayList<>();
 
 			for (Object[] row : criteriaList) {
@@ -395,6 +402,15 @@ public class FieldVerificationServiceImpl implements FieldVerificationService{
 			// 2️⃣ Fetch Training Documents
 			// -------------------------------
 			List<Object[]> dataList = captiveEmpanelmentRepository.fetchTrainingDocuments(orgId, prnNo);
+			
+			if (dataList == null || dataList.isEmpty()) {
+				response.setResponseCode(MyConstants.dataCodeErr);
+				response.setResponseDesc(MyConstants.dataNameErr + " For Training Documents");
+				return response;
+			}
+			
+			
+			
 			if (dataList != null && !dataList.isEmpty()) {
 				Object[] data = dataList.get(0);
 
@@ -475,9 +491,19 @@ public class FieldVerificationServiceImpl implements FieldVerificationService{
 			}
 			String residentialFacilityDocument = captiveEmpanelmentRepository
 					.getResidentialFacilityDocument(orgId, prnNo); 
+			
+			if (residentialFacilityDocument == null || residentialFacilityDocument.isEmpty()) {
+				response.setResponseCode(MyConstants.dataCodeErr);
+				response.setResponseDesc(MyConstants.dataNameErr + " for Training Infrastructure Data : residentialFacilityDocument");
+				return response;
+			}
+			
 			String resFacilityDoc = MyConstants.getImageAsBase64(
 					MyConstants.UPLOAD_CAPTIVE_RESIDENTIAL_FACILITY + File.separator + orgId + residentialFacilityDocument
 					);
+			
+			
+			
 
 			Map<String, Object> trainingInfrastructureDetails = new LinkedHashMap<>();
 
@@ -533,10 +559,21 @@ public class FieldVerificationServiceImpl implements FieldVerificationService{
 			}
 			String assessmentParamDocument = captiveEmpanelmentRepository
 					.getAssessmentParamDocument(orgId, prnNo); 
+			
+			if (assessmentParamDocument == null || assessmentParamDocument.isEmpty()) {
+				response.setResponseCode(MyConstants.dataCodeErr);
+				response.setResponseDesc(MyConstants.dataNameErr + " For Captive Assessment Certification Data : assessmentParamDocument");
+				return response;
+			}
+			
+			
 			String assessMentParamDoc = MyConstants.getImageAsBase64(
 					MyConstants.UPLOAD_CAPTIVE_ASSESSMENT_PARAMETER + File.separator + orgId + assessmentParamDocument
 					);
 
+			
+			
+			
 			Map<String, Object> assessmentCertificationDetails = new LinkedHashMap<>();
 
 			// Residential Facility Data form4
@@ -596,6 +633,12 @@ public class FieldVerificationServiceImpl implements FieldVerificationService{
 			// -----------------------------------------------------
 			List<Object[]> trainingDocs = captiveEmpanelmentRepository.fetchTrainingDocuments(orgId, prnNo);
 
+			if (trainingDocs == null || trainingDocs.isEmpty()) {
+				response.setResponseCode(MyConstants.dataCodeErr);
+				response.setResponseDesc(MyConstants.dataNameErr + " For Training Documents Data of Captive Placement details.");
+				return response;
+			}
+			
 			String form1File = null;
 			String form1Document = null;
 
@@ -617,6 +660,12 @@ public class FieldVerificationServiceImpl implements FieldVerificationService{
 			// 2️⃣ Fetch Placement Year-Wise Records
 			// -----------------------------------------------------
 			List<Object[]> placementList = captiveEmpanelmentRepository.fetchCaptivePlacement(orgId, prnNo);
+			
+			if (placementList == null || placementList.isEmpty()) {
+				response.setResponseCode(MyConstants.dataCodeErr);
+				response.setResponseDesc(MyConstants.dataNameErr + " For Placement details.");
+				return response;
+			}
 
 			List<Map<String, Object>> yearWisePlacement = new ArrayList<>();
 
